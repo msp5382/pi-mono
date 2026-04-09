@@ -1,0 +1,7 @@
+dist/
+out/
+node_modules/
+src/shared/*.js
+src/shared/*.js.map
+src/shared/*.d.ts
+src/shared/*.d.ts.map

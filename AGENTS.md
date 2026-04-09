@@ -238,3 +238,30 @@ git pull --rebase && git push
 
 ### User override
 If the user instructions conflict with rules set out here, ask for confirmation that they want to override the rules. Only then execute their instructions.
+
+## Cursor Cloud specific instructions
+
+### System dependencies
+The following must be installed for all packages to build (handled by the update script):
+- `libcairo2-dev`, `libpango1.0-dev`, `libjpeg-dev`, `libgif-dev`, `librsvg2-dev` (for `canvas` npm module in `packages/ai`)
+- `fd-find` (aliased as `fd` via symlink), `ripgrep` (used by coding-agent tools)
+
+### Running services
+
+**Check / lint / type-check:** `npm run check` (requires `npm run build` first for `.d.ts` files).
+
+**Tests:** `./test.sh` runs all tests with LLM API keys unset. Individual package tests: from the package directory, run `npx tsx ../../node_modules/vitest/dist/cli.js --run test/<file>.test.ts`. The `packages/tui` tests use Node's built-in test runner.
+
+**Coding agent from source:** `./pi-test.sh` (use `--no-env` to strip API keys). Requires an LLM API key for actual usage; `--version` and `--help` work without one.
+
+**Cowork Electron app (`packages/cowork`):**
+1. Build: `npm run build` (in `packages/cowork`)
+2. Dev mode: start Vite dev server (`npx vite` from `packages/cowork`), then run `DISPLAY=:1 COWORK_DEV=1 npx electron dist/main/index.js`
+3. Production mode: `npm run build` then `DISPLAY=:1 npx electron dist/main/index.js`
+4. Requires `DISPLAY=:1` in headless environments for Electron to find the X server
+
+### Gotchas
+- `tsgo` is the native TypeScript compiler (`@typescript/native-preview`); most packages use it instead of `tsc`. Only `packages/web-ui` uses `tsc`.
+- The `packages/tui` test suite has some known test failures related to differential rendering in headless environments (8 failures out of 519 tests).
+- Electron preload scripts must be compiled as CommonJS (not ESM). The `tsconfig.preload.json` in `packages/cowork` is configured for this.
+- No databases or Docker are required for development.

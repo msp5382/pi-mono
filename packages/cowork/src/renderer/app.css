@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+	--color-surface: #0f0f0f;
+	--color-surface-raised: #1a1a1a;
+	--color-surface-overlay: #242424;
+	--color-border: #2a2a2a;
+	--color-border-bright: #3a3a3a;
+	--color-accent: #6366f1;
+	--color-accent-hover: #818cf8;
+	--color-text-primary: #f4f4f5;
+	--color-text-secondary: #a1a1aa;
+	--color-text-muted: #71717a;
+	--color-success: #22c55e;
+	--color-error: #ef4444;
+	--color-warning: #eab308;
+}
+
+html,
+body,
+#root {
+	height: 100%;
+	margin: 0;
+}
+
+::-webkit-scrollbar {
+	width: 6px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-border-bright);
+	border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-text-muted);
+}
+
+.drag-region {
+	-webkit-app-region: drag;
+}
+
+.no-drag {
+	-webkit-app-region: no-drag;
+}
+
+@keyframes pulse-dot {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.4;
+	}
+}
+
+.animate-pulse-dot {
+	animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.animate-fade-in {
+	animation: fade-in 0.2s ease-out;
+}
+
+pre code {
+	font-family: "SF Mono", "Cascadia Code", "JetBrains Mono", monospace;
+	font-size: 13px;
+}
