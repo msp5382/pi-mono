@@ -1,0 +1,38 @@
+{
+	"name": "@mariozechner/pi-cowork",
+	"version": "0.66.1",
+	"description": "Claude Cowork-style desktop app powered by pi-ai and pi-agent-core",
+	"private": true,
+	"type": "module",
+	"main": "dist/main/index.js",
+	"scripts": {
+		"clean": "shx rm -rf dist out",
+		"build:main": "tsgo -p tsconfig.main.json",
+		"build:preload": "tsgo -p tsconfig.preload.json",
+		"build:renderer": "vite build",
+		"build": "npm run build:main && npm run build:preload && npm run build:renderer",
+		"dev": "concurrently --names \"main,preload,renderer\" --prefix-colors \"cyan,yellow,green\" \"tsgo -p tsconfig.main.json --watch\" \"tsgo -p tsconfig.preload.json --watch\" \"vite\"",
+		"start": "electron dist/main/index.js",
+		"dev:electron": "electron dist/main/index.js"
+	},
+	"dependencies": {
+		"@mariozechner/pi-ai": "^0.66.1",
+		"@mariozechner/pi-agent-core": "^0.66.1",
+		"@sinclair/typebox": "^0.34.33"
+	},
+	"devDependencies": {
+		"@tailwindcss/vite": "^4.1.4",
+		"@types/react": "^19.1.2",
+		"@types/react-dom": "^19.1.2",
+		"@vitejs/plugin-react": "^4.4.1",
+		"concurrently": "^9.2.1",
+		"electron": "^35.2.1",
+		"react": "^19.1.0",
+		"react-dom": "^19.1.0",
+		"react-markdown": "^10.1.0",
+		"tailwindcss": "^4.1.4",
+		"vite": "^6.3.2"
+	},
+	"author": "Mario Zechner",
+	"license": "MIT"
+}
